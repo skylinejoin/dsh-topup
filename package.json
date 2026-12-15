@@ -1,0 +1,44 @@
+{
+  "name": "dsh-topup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sidebar footer action that opens the official DeepSeek top-up page. / 侧边栏底部「充值」按钮，一键打开 DeepSeek 官方充值页。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "files": [
+    "lib",
+    "client",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "topup",
+    "balance",
+    "充值"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/topup-check.mjs client/client.js"
+  }
+}
