@@ -68,3 +68,24 @@ npm test
 依赖 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的宿主接口，不包含宿主代码。已有类似用途的社区插件，例如 [dsh-api-balance](https://github.com/neltharion11/dsh-api-balance)；本项目定位为简单的链接入口及槽位示例，不宣称首创。
 
 本项目沿用原始 [MIT License](LICENSE) 与版权声明。非官方插件，与 DeepSeek 无隶属关系。
+
+## 技术原理 / How it works
+
+插件通过宿主 bundle patch 注册空的服务端入口，以便 DSH 发现客户端模块。客户端使用宿主提供的模块加载器、React、locale 与 UI slots，在侧栏底部注册原生按钮。宽栏和折叠栏使用不同文字，CSS 通过固定 ID 去重注入；点击时仅由浏览器打开对应官方网页，新窗口使用 `noopener,noreferrer`。不实现支付、账户余额查询或认证逻辑。
+
+```mermaid
+flowchart LR
+ A[DSH 加载插件] --> B[客户端模块注册]
+ B --> C[侧栏按钮]
+ C --> D[官方充值或用量页面]
+```
+
+现有离线测试主要验证模块工厂、按钮渲染、样式去重及链接参数，不覆盖真实宿主槽位挂载、卸载和支付行为。
+
+## 许可与免责声明 / License and disclaimer
+
+- [第三方许可 / Third-party notices](THIRD_PARTY_NOTICES.md)
+- [免责声明 / Disclaimer](DISCLAIMER.md)
+- [项目许可证 / License](LICENSE)
+
+非官方插件，仅提供网页快捷入口。付款、登录、用量和账户服务由对应官方站点处理；使用前自行确认浏览器地址和服务条款。宿主版本更新可能导致插件失效或显示异常。插件不保证交易成功，不提供支付代理，也不应接收或保存账户密钥。当前版本仅有模拟测试与历史兼容性记录。
