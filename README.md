@@ -48,7 +48,7 @@ npm test
 npm run test:pack
 ```
 
-`test:pack` 使用离线 dry-run 检查预期打包清单，不生成或安装包。测试通过 VM 模拟 React、DOM 与宿主模块加载器，覆盖客户端加载、宽窄栏文字、样式去重、点击链接及新窗口安全参数。测试不会实际打开网页、登录或充值。候选版在 Linux（Node.js 24.24.0 / npm 11.21.3）及 Windows 实机（Node.js 24.21.0 / npm 11.19.0）的模拟宿主测试和离线打包精确九文件清单均通过；Windows 上 4 个 JavaScript 文件的语法检查也已通过。该候选的托管 CI 尚待复验。宿主槽位的真实挂载和卸载、热更新、当前版本兼容性仍需验证。
+`test:pack` 使用离线 dry-run 检查预期打包清单，不生成或安装包。测试通过 VM 模拟 React、DOM 与宿主模块加载器，覆盖客户端加载、宽窄栏文字、样式去重、点击链接及新窗口安全参数。测试不会实际打开网页、登录或充值。本次更新源码在 Linux（Node.js 24.24.0 / npm 11.21.3）及 Windows 实机（Node.js 24.21.0 / npm 11.19.0）的模拟宿主测试和离线打包精确九文件清单均通过；Windows 上 4 个 JavaScript 文件的语法检查也已通过。[Node.js 22/24 托管 CI](https://github.com/skylinejoin/dsh-topup/actions/runs/51061768929) 已在提交 `b4cddc1` 全部通过；未发布 npm 包，也未重测实际宿主。宿主槽位的真实挂载和卸载、热更新、当前版本兼容性仍需验证。
 
 ## 结构
 

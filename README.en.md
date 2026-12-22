@@ -48,7 +48,7 @@ npm test
 npm run test:pack
 ```
 
-`test:pack` checks the expected package contents using an offline dry run without creating or installing a package. The tests simulate React, DOM and host module loading using VM. They cover client loading, expanded/collapsed labels, style deduplication, link clicks and safe new-window parameters. No actual browser page, authentication or payment is exercised. The candidate passed mocked-host tests and offline exact nine-file package manifest checks on Linux (Node.js 24.24.0 / npm 11.21.3) and a physical Windows computer (Node.js 24.21.0 / npm 11.19.0). Four JavaScript files also passed syntax checks on Windows. Hosted CI revalidation for this candidate remains pending. Real slot mounting and removal, hot updates and current host compatibility remain unverified.
+`test:pack` checks the expected package contents using an offline dry run without creating or installing a package. The tests simulate React, DOM and host module loading using VM. They cover client loading, expanded/collapsed labels, style deduplication, link clicks and safe new-window parameters. No actual browser page, authentication or payment is exercised. The updated source passed mocked-host tests and offline exact nine-file package manifest checks on Linux (Node.js 24.24.0 / npm 11.21.3) and a physical Windows computer (Node.js 24.21.0 / npm 11.19.0). Four JavaScript files also passed syntax checks on Windows. The [hosted Node.js 22/24 CI](https://github.com/skylinejoin/dsh-topup/actions/runs/51061768929) passed for commit `b4cddc1`; no npm publication or live-host retest was performed. Real slot mounting and removal, hot updates and current host compatibility remain unverified.
 
 ## Structure
 
