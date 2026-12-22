@@ -13,7 +13,7 @@ A small, unofficial DeepSeek Harness (DSH) Web sidebar plugin for opening offici
 
 ## Compatibility
 
-Historically reported working version: DSH Web 0.1.7-rc.1. The current source preparation ran Node.js mocked-host tests only, not a live DSH installation. Current and other versions remain unverified. Test installation, display, navigation and removal in a test profile first.
+Historically reported working version: DSH Web 0.1.7-rc.1. The current source preparation ran Node.js mocked-host tests and offline packaging checks, not a live DSH installation. Current and other versions remain unverified. Test installation, display, navigation and removal in a test profile first.
 
 ## Install from source
 
@@ -31,7 +31,7 @@ dsh plugin --profile web add file:C:/projects/dsh-topup
 
 Refresh the web page using Ctrl+F5. If the button does not appear, restart the web service following the host's normal procedure. The sidebar should display the top-up button at the bottom, with an abbreviated label when collapsed. The browser may block new tabs.
 
-Alternatively, run `npm pack` at the source root to generate a local `.tgz` and install using `dsh plugin --profile web add file:/absolute/path/to/dsh-topup-1.0.0.tgz`. The package retains `private: true`; it is not claimed to be published to npm, and package-manager supply-chain checks need not be disabled.
+Alternatively, run `npm pack` at the source root to generate a local `.tgz` and install using `dsh plugin --profile web add file:/absolute/path/to/dsh-topup-1.0.0.tgz`. The local package includes both language READMEs, the license, third-party notices and disclaimer. The package retains `private: true`; it is not claimed to be published to npm, and package-manager supply-chain checks need not be disabled.
 
 Uninstall:
 
@@ -45,9 +45,10 @@ Use Node.js and run at the repository root:
 
 ```sh
 npm test
+npm run test:pack
 ```
 
-The tests simulate React, DOM and host module loading using VM. They cover client loading, expanded/collapsed labels, style deduplication, link clicks and safe new-window parameters. No actual browser page, authentication or payment is exercised. Real slot mounting and removal, hot updates and current host compatibility remain unverified.
+`test:pack` checks the expected package contents using an offline dry run without creating or installing a package. The tests simulate React, DOM and host module loading using VM. They cover client loading, expanded/collapsed labels, style deduplication, link clicks and safe new-window parameters. No actual browser page, authentication or payment is exercised. The candidate passed mocked-host tests and offline exact nine-file package manifest checks on Linux (Node.js 24.24.0 / npm 11.21.3) and a physical Windows computer (Node.js 24.21.0 / npm 11.19.0). Four JavaScript files also passed syntax checks on Windows. Hosted CI revalidation for this candidate remains pending. Real slot mounting and removal, hot updates and current host compatibility remain unverified.
 
 ## Structure
 

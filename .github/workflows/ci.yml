@@ -33,4 +33,4 @@ jobs:
       - name: Run mock-host regression test
         run: npm test
       - name: Check package contents
-        run: npm pack --dry-run --ignore-scripts
+        run: npm run test:pack

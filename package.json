@@ -27,7 +27,10 @@
     "lib",
     "client",
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "README.en.md",
+    "THIRD_PARTY_NOTICES.md",
+    "DISCLAIMER.md"
   ],
   "keywords": [
     "dsh",
@@ -39,6 +42,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "test": "node tests/topup-check.mjs client/client.js"
+    "test": "node tests/topup-check.mjs client/client.js",
+    "test:pack": "node tests/pack-check.mjs"
   }
 }

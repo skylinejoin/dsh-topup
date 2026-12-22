@@ -13,7 +13,7 @@
 
 ## 兼容性
 
-原项目 README 记录在 DSH Web 0.1.7-rc.1 上开发和验证。本次整理只运行了 Node.js 模拟宿主测试，未重新安装到实际 DSH；当前及其他版本兼容性未知。建议先在测试 profile 中验证安装、显示、跳转和卸载。
+原项目 README 记录在 DSH Web 0.1.7-rc.1 上开发和验证。本次整理仅运行了 Node.js 模拟宿主测试与离线打包检查，未重新安装到实际 DSH；当前及其他版本兼容性未知。建议先在测试 profile 中验证安装、显示、跳转和卸载。
 
 ## 安装
 
@@ -31,7 +31,7 @@ dsh plugin --profile web add file:C:/projects/dsh-topup
 
 安装后在 Web 页面按 Ctrl+F5；若仍未显示，请按宿主的正常流程重启 Web 服务。侧栏底部应显示「充值」，折叠时显示「充」。浏览器可能阻止新标签页。
 
-也可以在源码根目录执行 `npm pack` 生成本地 `.tgz`，再用 `dsh plugin --profile web add file:/absolute/path/to/dsh-topup-1.0.0.tgz` 安装。当前保留 `private: true`，不宣称已发布到 npm，不需要关闭包管理器的供应链检查。
+也可以在源码根目录执行 `npm pack` 生成本地 `.tgz`，再用 `dsh plugin --profile web add file:/absolute/path/to/dsh-topup-1.0.0.tgz` 安装。本地包包含中英文 README、许可证、第三方许可和免责声明。当前保留 `private: true`，不宣称已发布到 npm，不需要关闭包管理器的供应链检查。
 
 卸载：
 
@@ -45,9 +45,10 @@ dsh plugin --profile web remove dsh-topup
 
 ```sh
 npm test
+npm run test:pack
 ```
 
-测试通过 VM 模拟 React、DOM 与宿主模块加载器，覆盖客户端加载、宽窄栏文字、样式去重、点击链接及新窗口安全参数。测试不会实际打开网页、登录或充值。宿主槽位的真实挂载和卸载、热更新、当前版本兼容性仍需验证。
+`test:pack` 使用离线 dry-run 检查预期打包清单，不生成或安装包。测试通过 VM 模拟 React、DOM 与宿主模块加载器，覆盖客户端加载、宽窄栏文字、样式去重、点击链接及新窗口安全参数。测试不会实际打开网页、登录或充值。候选版在 Linux（Node.js 24.24.0 / npm 11.21.3）及 Windows 实机（Node.js 24.21.0 / npm 11.19.0）的模拟宿主测试和离线打包精确九文件清单均通过；Windows 上 4 个 JavaScript 文件的语法检查也已通过。该候选的托管 CI 尚待复验。宿主槽位的真实挂载和卸载、热更新、当前版本兼容性仍需验证。
 
 ## 结构
 
